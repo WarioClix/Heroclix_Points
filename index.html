@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B132B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HeroClix Gijón" />
+  <title>HeroClix Gijón Team · Marcador LOTUS</title>
+
+  <link id="favicon-link" rel="icon" href="" />
+  <link id="apple-icon-link" rel="apple-touch-icon" href="" />
+  <link id="manifest-link" rel="manifest" href="" />
+
+  <style>
+    :root {
+      --bg-dark: #070C1B;
+      --bg-navy: #0B132B;
+      --card-navy: #131E3A;
+      --input-navy: #091024;
+      --gold: #FACC15;
+      --gold-dark: #EAB308;
+      --red: #DC2626;
+      --red-dark: #991B1B;
+      --green: #10B981;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-navy);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    button, input {
+      font-family: inherit;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ================= VISTA PORTADA ================= */
+    #screen-home {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg-navy);
+    }
+
+    .topbar {
+      background: #080E20;
+      border-bottom: 2px solid var(--red);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* CONTENEDOR INTERACTIVO DEL LOGO / AÑADIR LOGO */
+    .logo-slot {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px dashed var(--gold);
+      background: var(--input-navy);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .logo-slot.has-logo {
+      border-style: solid;
+      background: #FFFFFF;
+    }
+
+    .logo-slot:active {
+      transform: scale(0.94);
+    }
+
+    .logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .logo-slot.has-logo img {
+      display: block;
+    }
+
+    .logo-slot.has-logo .logo-placeholder {
+      display: none;
+    }
+
+    .logo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1.15;
+      padding: 4px;
+    }
+
+    .logo-placeholder span.plus-icon {
+      font-size: 16px;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .logo-slot-hero {
+      width: 72px;
+      height: 72px;
+    }
+
+    .logo-slot-hero .logo-placeholder {
+      font-size: 10px;
+    }
+
+    .brand-titles {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .badges-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .badge-red {
+      background: var(--red);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-green {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .top-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #091024;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-gold:active {
+      background: var(--gold-dark);
+      transform: scale(0.98);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
